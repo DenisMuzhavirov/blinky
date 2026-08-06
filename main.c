@@ -8,10 +8,6 @@ typedef uint8_t  u8;
 typedef uint16_t u16;
 typedef uint32_t u32;
 
-#define PIN(prt, num) ((((prt) - 'A') << 8) | (num))
-#define PINNUM(pin) (pin & 0xff)
-#define PINPRT(pin) (pin >> 8)
-
 typedef struct rcc {
   volatile u32 CR, CFGR, CIR, APB2RSTR, APB1RSTR, AHBENR, APB2ENR, APB1ENR, BDCR, CSR;
 } rcc;
@@ -45,7 +41,7 @@ typedef enum GPIOx_CRL_ODR {
 int main(void) {
   RCC->APB2ENR |= 1<<2; // enable GPIOA clock
   gpio* GPIOA = GPIO('A');
-  GPIOA->CRL = 0x22222222;
+  GPIOA->CRL = 0x22222222; // 0010 nibble for first 8 pins: out_2MHz_pushpull
   u32 n = 0;
   u32 cnt;
   while (1) {
