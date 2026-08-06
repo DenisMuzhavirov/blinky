@@ -1,5 +1,4 @@
 #include <stdint.h>
-#include <stdbool.h>
 
 typedef int8_t  i8;
 typedef int16_t i16;
@@ -42,16 +41,6 @@ typedef enum GPIOx_CRL_ODR {
   in_pulldown = 0b10000,
   in_pullup   = 0b10001,
 } GPIOx_CRL_ODR;
-//void GPIO_configure_pin(u8 prt, u8 pin, GPIOx_CRL_ODR CR_ODR_config) {
-//  gpio* GPIOx = GPIO(prt);
-//  volatile u32* GPIOx_CR = pin < 8 ? &GPIOx->CRL : &GPIOx->CRH;
-//  *GPIOx_CR = (u32)((CR_ODR_config >> 1));
-//  GPIOx->ODR = (u32)((CR_ODR_config & 1) << pin);
-//}
-
-//static inline void wait([[gnu::__unused__]] u32 n) {
-//  while (--n);
-//}
 
 int main(void) {
   RCC->APB2ENR |= 1<<2; // enable GPIOA clock
